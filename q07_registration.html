@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q7 - Net Banking Registration</title>
+</head>
+<body>
+    <h2>Net Banking Registration</h2>
+
+    <form id="regForm">
+        <label>Name:</label>
+        <input type="text" id="name">
+        <br><br>
+
+        <label>Email:</label>
+        <input type="text" id="email">
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password">
+        <br><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        const form = document.getElementById("regForm");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            // Name: only alphabetic characters (spaces are allowed between words)
+            const namePattern = /^[A-Za-z ]+$/;
+
+            // Email: something@something.something
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Password: at least 8 characters, one uppercase, one lowercase and one digit
+            const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+            if (!namePattern.test(name)) {
+                message.style.color = "red";
+                message.textContent = "Name must contain only alphabetic characters";
+                return;
+            }
+
+            if (!emailPattern.test(email)) {
+                message.style.color = "red";
+                message.textContent = "Enter a valid email address";
+                return;
+            }
+
+            if (!passwordPattern.test(password)) {
+                message.style.color = "red";
+                message.textContent = "Password needs at least 8 characters with one uppercase letter, one lowercase letter and one digit";
+                return;
+            }
+
+            // Store only the name and email (never store the password)
+            localStorage.setItem("name", name);
+            localStorage.setItem("email", email);
+
+            message.style.color = "green";
+            message.textContent = "Registration successful. Saved name: " + localStorage.getItem("name") + ", email: " + localStorage.getItem("email");
+            form.reset();
+        });
+    </script>
+</body>
+</html>

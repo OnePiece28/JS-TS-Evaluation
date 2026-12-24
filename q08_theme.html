@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q8 - Banking Dashboard Theme</title>
+    <style>
+        body.light { background-color: #f4f6f8; color: #222222; }
+        body.dark  { background-color: #1e1e1e; color: #eeeeee; }
+
+        .card { padding: 15px; margin: 10px 0; border-radius: 6px; }
+        body.light .card { background-color: #ffffff; border: 1px solid #cccccc; }
+        body.dark .card  { background-color: #2d2d2d; border: 1px solid #555555; }
+    </style>
+</head>
+<body class="light">
+    <h2>Banking Dashboard</h2>
+    <button id="themeBtn">Switch to Dark Theme</button>
+
+    <div class="card">
+        <h3>Account Balance</h3>
+        <p>Rs. 25,000.00</p>
+    </div>
+    <div class="card">
+        <h3>Last Transaction</h3>
+        <p>Deposit of Rs. 5,000.00</p>
+    </div>
+
+    <script>
+        const body = document.body;
+        const button = document.getElementById("themeBtn");
+
+        // Apply a theme and update the button text
+        function setTheme(theme) {
+            body.className = theme;
+            button.textContent = theme === "light" ? "Switch to Dark Theme" : "Switch to Light Theme";
+            localStorage.setItem("theme", theme);   // remember the choice
+        }
+
+        // Use the saved theme when the page opens
+        setTheme(localStorage.getItem("theme") || "light");
+
+        button.addEventListener("click", function () {
+            setTheme(body.className === "light" ? "dark" : "light");
+        });
+    </script>
+</body>
+</html>

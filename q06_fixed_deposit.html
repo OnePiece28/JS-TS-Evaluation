@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q6 - Fixed Deposit</title>
+</head>
+<body>
+    <h2>Open a Fixed Deposit</h2>
+
+    <form id="fdForm">
+        <label>Deposit Name:</label>
+        <input type="text" id="depositName">
+        <br><br>
+
+        <label>Amount:</label>
+        <input type="text" id="amount">
+        <br><br>
+
+        <label>Tenure (months):</label>
+        <select id="tenure">
+            <option value="6">6</option>
+            <option value="12">12</option>
+            <option value="24">24</option>
+            <option value="36">36</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Save Deposit</button>
+    </form>
+
+    <p id="message"></p>
+
+    <h3>Saved Deposits</h3>
+    <ul id="list"></ul>
+
+    <script>
+        const form = document.getElementById("fdForm");
+        const message = document.getElementById("message");
+        const list = document.getElementById("list");
+
+        // Show the deposits that are saved in local storage
+        function showDeposits() {
+            const deposits = JSON.parse(localStorage.getItem("fixedDeposits")) || [];
+            list.innerHTML = "";
+            deposits.forEach(function (d) {
+                const li = document.createElement("li");
+                li.textContent = d.name + " - Rs. " + d.amount + " - " + d.tenure + " months";
+                list.appendChild(li);
+            });
+        }
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("depositName").value.trim();
+            const amountText = document.getElementById("amount").value.trim();
+            const amount = Number(amountText);
+            const tenure = document.getElementById("tenure").value;
+
+            // Validation 1: the name must not be empty
+            if (name === "") {
+                message.style.color = "red";
+                message.textContent = "Deposit name cannot be empty";
+                return;
+            }
+
+            // Validation 2: the amount must be a positive number
+            if (amountText === "" || isNaN(amount) || amount <= 0) {
+                message.style.color = "red";
+                message.textContent = "Amount must be a positive number";
+                return;
+            }
+
+            // Store the details in local storage
+            const deposits = JSON.parse(localStorage.getItem("fixedDeposits")) || [];
+            deposits.push({ name: name, amount: amount, tenure: tenure });
+            localStorage.setItem("fixedDeposits", JSON.stringify(deposits));
+
+            message.style.color = "green";
+            message.textContent = "Fixed deposit saved successfully";
+            form.reset();
+            showDeposits();
+        });
+
+        showDeposits();
+    </script>
+</body>
+</html>

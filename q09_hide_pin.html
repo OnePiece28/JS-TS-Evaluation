@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q9 - Hide the PIN</title>
+</head>
+<body>
+    <h2>Banking Login</h2>
+
+    <form id="loginForm">
+        <label>Account Number:</label>
+        <input type="text" id="account">
+        <br><br>
+
+        <label>PIN:</label>
+        <!-- type="password" hides the PIN with dots -->
+        <input type="password" id="pin" maxlength="4">
+        <button type="button" id="toggleBtn">Show PIN</button>
+        <br><br>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        const pin = document.getElementById("pin");
+        const toggleBtn = document.getElementById("toggleBtn");
+        const message = document.getElementById("message");
+
+        // The PIN is hidden by default. The button switches the field between hidden and visible.
+        toggleBtn.addEventListener("click", function () {
+            if (pin.type === "password") {
+                pin.type = "text";
+                toggleBtn.textContent = "Hide PIN";
+            } else {
+                pin.type = "password";
+                toggleBtn.textContent = "Show PIN";
+            }
+        });
+
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            if (!/^\d{4}$/.test(pin.value)) {
+                message.style.color = "red";
+                message.textContent = "PIN must be 4 digits";
+            } else {
+                message.style.color = "green";
+                message.textContent = "Login details accepted (demo)";
+            }
+        });
+    </script>
+</body>
+</html>
